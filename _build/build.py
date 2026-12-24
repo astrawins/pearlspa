@@ -316,7 +316,8 @@ def business_ld():
         },
         "geo": {"@type": "GeoCoordinates",
                 "latitude": C.GEO[0], "longitude": C.GEO[1]},
-        "sameAs": [C.FACEBOOK, C.INSTAGRAM],
+        "hasMap": C.GMAPS,
+        "sameAs": [C.FACEBOOK, C.INSTAGRAM, C.GMAPS],
         "areaServed": [
             {"@type": "Place", "name": a["name"],
              "url": C.SITE_URL + C.area_url(a)} for a in C.AREAS],

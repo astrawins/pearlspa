@@ -31,7 +31,9 @@ FACEBOOK = "https://www.facebook.com/pearlspa.gr/"
 INSTAGRAM = "https://www.instagram.com/pearlspagr/"
 
 MAPS_Q = "Λεωφόρος+Λαυρίου+162,+Γλυκά+Νερά+153+54"
-GEO = ("37.9436", "23.8448")   # Γλυκά Νερά — κατά προσέγγιση
+GEO = ("37.98608", "23.85040")   # το σημείο του προφίλ Google «PEARL MEDI&SPA» (24/12/2026)
+# Προφίλ επιχείρησης στους Χάρτες Google (cid από το URL του προφίλ)
+GMAPS = "https://maps.google.com/?cid=687188949386905326"
 
 # Ώρες λειτουργίας: όσο είναι None, το site λέει «τηλεφωνικά ραντεβού» και δεν
 # δηλώνει openingHours στο JSON-LD. Μόλις τις επιβεβαιώσει ο πελάτης, βάλε π.χ.
@@ -1251,7 +1253,7 @@ REDIRECTS = [
 # σελίδας επικοινωνίας (pearlspa.gr/contact/, προφίλ «PEARL BEAUTY AND SPA»).
 # Χρησιμοποιείται μόνο για τον υπολογισμό αποστάσεων. Το GEO πιο πάνω μένει
 # ως έχει μέχρι να δοθούν οι ακριβείς συντεταγμένες από το Business Profile.
-MAP_GEO = (37.9862, 23.8507)
+MAP_GEO = (37.98608, 23.85040)
 
 AREAS_SLUG = "perioches"          # η συγκεντρωτική σελίδα: /perioches/
 AREA_PREFIX = "kentro-aisthitikis-"   # /kentro-aisthitikis-<slug>/
