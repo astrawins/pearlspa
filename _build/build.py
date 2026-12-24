@@ -452,13 +452,6 @@ def build_home(css, js):
   </div>
 </a>"""
 
-    # η ταινία θεραπειών κάτω από το hero (το δεύτερο αντίγραφο κλείνει τον κύκλο)
-    tick = "".join(f'<a href="{C.service_url(x)}">{e(x["title"])}</a><i>✦</i>'
-                   for x in C.SERVICES)
-    tick_dup = "".join(
-        f'<a href="{C.service_url(x)}" aria-hidden="true" tabindex="-1">{e(x["title"])}</a>'
-        f'<i aria-hidden="true">✦</i>' for x in C.SERVICES)
-
     doors = ""
     for d in C.DOORS:
         doors += f"""
@@ -499,11 +492,18 @@ def build_home(css, js):
   </div>
 </section>"""
 
+    # hero: οριζόντια φωτογραφία σε υπολογιστή, κάθετο κάδρο στο κινητό
+    hero_pic = pic("hero-wide", [700, 1000, 1400],
+                   "Κεριά και πετσέτες στον χώρο spa του Pearl Beauty ’n’ Spa", "100vw", eager=True)
+    hero_pic = hero_pic.replace("<picture>", (
+        '<picture><source media="(max-width:700px)" type="image/webp" '
+        'srcset="/assets/img/hero-portrait-760.webp 760w, '
+        '/assets/img/hero-portrait-1140.webp 1140w" sizes="100vw">'), 1)
+
     body = f"""
 <section class="hero">
   <div class="hero__bg">
-    {pic("hero-wide", [700, 1000], "Ο χώρος υποδοχής του Pearl Beauty ’n’ Spa",
-         "100vw", eager=True)}
+    {hero_pic}
   </div>
   <div class="hero__in">
     <h1 class="serif s-xl rise">Η ομορφιά έχει βρει <em>τον χώρο της</em></h1>
@@ -519,10 +519,6 @@ def build_home(css, js):
     <p class="hero__where rise rise--3">{e(C.STREET)} · {e(C.AREA)} {e(C.POSTAL)}</p>
   </div>
 </section>
-
-<div class="tick" aria-label="Οι θεραπείες μας">
-  <div class="tick__in">{tick}{tick_dup}</div>
-</div>
 
 <section class="sec">
   <div class="wrap">

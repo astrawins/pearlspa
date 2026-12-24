@@ -99,13 +99,13 @@ CARD = 4 / 5           # κάρτες θεραπειών στην αρχική
 
 ASSETS = {
     # αρχική
-    "hero-portrait":   ("prp.jpeg",             PORTRAIT,  [760, 1140]),
+    "hero-portrait":   ("pearl6.jpg",            PORTRAIT, [760, 1140]),
     "door-beauty":     ("therapies-prosopou.jpg", LANDSCAPE, [640, 1100]),
     "door-spa":        ("pearl6.jpg",           LANDSCAPE, [640, 1100]),
     "profil":          ("DSC_0226.jpg",         LANDSCAPE, [640, 1100]),
 
     # αρχική — ζώνες πλήρους πλάτους
-    "hero-wide":       ("DSC_0226.jpg",         CINEMA, [700, 1000]),
+    "hero-wide":       ("pearl6.jpg",           WIDE,   [700, 1000, 1400]),
     "band-offer":      ("slide_one.jpg",        CINEMA, [700, 1400]),
     "band-team":       ("3_Sisfiksi.jpg",       CINEMA, [700, 1400]),
     "band-cta":        ("DSC_0108.jpg",         CINEMA, [700, 1000]),

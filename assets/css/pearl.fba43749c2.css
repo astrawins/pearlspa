@@ -895,22 +895,11 @@ button{font:inherit;color:inherit}
   animation-delay:calc(var(--i) * 90ms + 120ms),1.2s}
 @keyframes shim{to{background-position:-260% 0}}
 
-/* ταινία θεραπειών */
-.tick{overflow:hidden;background:var(--ink);color:#fff;
-  border-block:1px solid rgba(255,255,255,.12);padding:.95rem 0;position:relative}
-.tick::before,.tick::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;
-  pointer-events:none}
-.tick::before{left:0;background:linear-gradient(90deg,#000,transparent)}
-.tick::after{right:0;background:linear-gradient(270deg,#000,transparent)}
-.tick__in{display:flex;align-items:center;gap:2.25rem;width:max-content;
-  animation:tick 46s linear infinite}
-.tick:hover .tick__in,.tick:focus-within .tick__in{animation-play-state:paused}
-.tick a{text-decoration:none;white-space:nowrap;font-stretch:72%;font-weight:400;
-  font-size:1.05rem;letter-spacing:.04em;text-transform:lowercase;color:rgba(255,255,255,.78);
-  transition:color var(--dur) var(--ease),text-shadow var(--dur) var(--ease)}
-.tick a:hover{color:#fff;text-shadow:0 0 18px rgba(211,175,55,.9)}
-.tick i{font-style:normal;color:var(--gold);font-size:.7rem}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* η πρώτη οθόνη γεμίζει ολόκληρη — στο κινητό μέχρι τη μπάρα «Τηλέφωνο / Ραντεβού» */
+.hero{min-height:100vh;min-height:100svh}
+@media (max-width:900px){
+  .hero{min-height:calc(100vh - 54px);min-height:calc(100svh - 54px)}
+}
 
 /* κάρτες: λάμψη και περίγραμμα που ακολουθούν τον δείκτη */
 .card2::before,.door::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
