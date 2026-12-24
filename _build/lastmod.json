@@ -1,6 +1,6 @@
 {
  "/": [
-  "273c4f704fe19593",
+  "6945ef891b25583d",
   "2026-12-24"
  ],
  "/__404__/": [
@@ -12,12 +12,40 @@
   "2026-11-08"
  ],
  "/epikoinonia/": [
-  "04931b8b6eea424b",
-  "2026-11-08"
+  "534d27036a009d9b",
+  "2026-12-24"
+ ],
+ "/kentro-aisthitikis-anthousa/": [
+  "a2bfca95b9a15c29",
+  "2026-12-24"
+ ],
+ "/kentro-aisthitikis-gerakas/": [
+  "6e4edddf5d6716bd",
+  "2026-12-24"
+ ],
+ "/kentro-aisthitikis-glyka-nera/": [
+  "28dcffb822652f65",
+  "2026-12-24"
+ ],
+ "/kentro-aisthitikis-kantza/": [
+  "6c0edbe6251edb5b",
+  "2026-12-24"
+ ],
+ "/kentro-aisthitikis-paiania/": [
+  "9d6e1c60546cd850",
+  "2026-12-24"
+ ],
+ "/kentro-aisthitikis-pallini/": [
+  "19d2ec3be593f3ed",
+  "2026-12-24"
  ],
  "/o-choros/": [
   "45d79500a222fe85",
   "2026-11-08"
+ ],
+ "/perioches/": [
+  "98ebf6e6eefd1f18",
+  "2026-12-24"
  ],
  "/profil/": [
   "b9868abffc76ec59",
@@ -32,43 +60,43 @@
   "2026-12-24"
  ],
  "/therapeies/aisthitiki-prosopou/": [
-  "1801018a8292dd82",
-  "2026-11-08"
+  "4731bb6643bea643",
+  "2026-12-24"
  ],
  "/therapeies/aisthitiki-somatos/": [
-  "5ab7d96bd2457ac6",
+  "a09d1acb94d2f7e8",
   "2026-12-24"
  ],
  "/therapeies/apotrixosi/": [
-  "74886b5e6ac0dd2b",
-  "2026-11-08"
+  "934d2de71e6e918e",
+  "2026-12-24"
  ],
  "/therapeies/diatrofi/": [
-  "bd6004fa248293e9",
-  "2026-11-08"
+  "7156a44f9f7c5fb9",
+  "2026-12-24"
  ],
  "/therapeies/ems/": [
   "a826612ae678171f",
   "2026-12-24"
  ],
  "/therapeies/hifu/": [
-  "89c28ef195bb6295",
-  "2026-11-08"
+  "38bfd262d62b1471",
+  "2026-12-24"
  ],
  "/therapeies/hydrafacial/": [
-  "b76a4d7154888480",
-  "2026-11-08"
+  "8d942da730df592d",
+  "2026-12-24"
  ],
  "/therapeies/kryolipolysi/": [
-  "0df1d6520fe22be1",
+  "6682dfe3aa4314b2",
   "2026-12-24"
  ],
  "/therapeies/laser-apotrixosi/": [
-  "7f8c60329e045a4c",
-  "2026-11-08"
+  "be0fab5584e8c051",
+  "2026-12-24"
  ],
  "/therapeies/lipolaser/": [
-  "be3a247005581147",
+  "820f8cdf02c56f9b",
   "2026-12-24"
  ],
  "/therapeies/medika-premium-body/": [
@@ -76,19 +104,19 @@
   "2026-12-24"
  ],
  "/therapeies/mi-enesimi-mesotherapeia-btl/": [
-  "72bb36d55cbc7e4b",
-  "2026-11-08"
+  "6fd5896e2699b452",
+  "2026-12-24"
  ],
  "/therapeies/peeling/": [
-  "cdc46db75ef5d250",
-  "2026-11-08"
+  "cd6e56d972df73cd",
+  "2026-12-24"
  ],
  "/therapeies/rf/": [
-  "1ca869900eb42a1e",
-  "2026-11-08"
+  "8a01e210dd3ad2af",
+  "2026-12-24"
  ],
  "/therapeies/therapeies-spa/": [
-  "1e82c0d8d908839a",
+  "8a57de81a29845c0",
   "2026-12-24"
  ]
 }

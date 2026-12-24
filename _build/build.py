@@ -14,9 +14,11 @@ import os
 import re
 import json
 import html
+import math
 import shutil
 import hashlib
 from datetime import date
+from itertools import combinations
 
 import content as C
 try:
@@ -185,6 +187,7 @@ def footer():
         ("Σώμα & spa", [(C.service_url(x), x["title"]) for x in rest]),
         ("Ο χώρος", ([("/prosfores/", "Προσφορές")] if C.OFFERS else [])
                     + [("/profil/", "Προφίλ"), ("/o-choros/", "Ο χώρος"),
+                       (f"/{C.AREAS_SLUG}/", "Περιοχές"),
                        ("/epikoinonia/", "Ραντεβού"),
                        (C.FACEBOOK, "Facebook"), (C.INSTAGRAM, "Instagram")]),
     ]
@@ -314,6 +317,9 @@ def business_ld():
         "geo": {"@type": "GeoCoordinates",
                 "latitude": C.GEO[0], "longitude": C.GEO[1]},
         "sameAs": [C.FACEBOOK, C.INSTAGRAM],
+        "areaServed": [
+            {"@type": "Place", "name": a["name"],
+             "url": C.SITE_URL + C.area_url(a)} for a in C.AREAS],
         **({"makesOffer": [
             {"@type": "Offer", "name": o["title"],
              "price": o["price"].replace("€", "").strip(),
@@ -978,6 +984,8 @@ def build_contact(css, js):
                  'Καλέστε μας και θα βρούμε μια ώρα που σας βολεύει.</p>')
 
     subject = "Ραντεβού%20-%20Pearl%20Beauty%20n%20Spa"
+    area_links = " · ".join(f'<a href="{C.area_url(a)}">{e(a["name"])}</a>'
+                            for a in C.AREAS if not a.get("home"))
 
     body = f"""
 <section class="phead">
@@ -1017,6 +1025,11 @@ def build_contact(css, js):
             <a href="https://www.google.com/maps/search/?api=1&amp;query={C.MAPS_Q}"
                target="_blank" rel="noopener">Οδηγίες στον χάρτη</a>
           </p>
+        </div>
+        <div class="card">
+          <h3>Από τις γύρω περιοχές</h3>
+          <p style="margin:0">{area_links}.
+          <a href="/{C.AREAS_SLUG}/">Όλες οι περιοχές</a></p>
         </div>
         <div class="card">
           <h3>Ακολουθήστε μας</h3>
@@ -1201,6 +1214,304 @@ def build_404(css, js):
     shutil.rmtree(os.path.join(ROOT, "__404__"))
 
 
+# ------------------------------------------------------- τοπικές σελίδες ---
+# «Κέντρο αισθητικής <περιοχή>»: μία σελίδα ανά κοντινή περιοχή και μία
+# συγκεντρωτική. Δεδομένα στο content.py (AREAS, AREA_FAQ). Ό,τι διαφέρει ανά
+# σελίδα υπολογίζεται εδώ: απόσταση, κατεύθυνση, κοντινές περιοχές, ποιες
+# θεραπείες και ποιες ερωτήσεις προβάλλονται.
+def _km(lat1, lng1, lat2, lng2):
+    """Απόσταση σε ευθεία (haversine), σε χιλιόμετρα."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lng2 - lng1)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 6371.0 * 2 * math.asin(math.sqrt(h))
+
+
+def area_km(a):
+    return _km(C.MAP_GEO[0], C.MAP_GEO[1], a["lat"], a["lng"])
+
+
+def km_txt(km):
+    """«περίπου 3,5 χλμ» — στρογγυλεμένο στο μισό χιλιόμετρο."""
+    if km < 0.75:
+        return "λιγότερο από 1 χλμ"
+    half = round(km * 2) / 2
+    num = str(int(half)) if half == int(half) else f"{half:.1f}".replace(".", ",")
+    return f"περίπου {num} χλμ"
+
+
+COMPASS = ["βόρεια", "βορειοανατολικά", "ανατολικά", "νοτιοανατολικά",
+           "νότια", "νοτιοδυτικά", "δυτικά", "βορειοδυτικά"]
+
+
+def area_dir(a):
+    """Προς τα πού πέφτει η περιοχή, κοιτώντας από τον χώρο."""
+    p1, p2 = math.radians(C.MAP_GEO[0]), math.radians(a["lat"])
+    dl = math.radians(a["lng"] - C.MAP_GEO[1])
+    y = math.sin(dl) * math.cos(p2)
+    x = math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl)
+    deg = (math.degrees(math.atan2(y, x)) + 360) % 360
+    return COMPASS[int((deg + 22.5) // 45) % 8]
+
+
+def spread(n_items, k, n_pages):
+    """Για κάθε σελίδα, k από n_items δείκτες, με ελάχιστη επικάλυψη."""
+    chosen, used = [], [0] * n_items
+    for _ in range(n_pages):
+        best = min(combinations(range(n_items), k), key=lambda c: (
+            max((len(set(c) & p) for p in chosen), default=0),
+            sum(len(set(c) & p) for p in chosen),
+            sum(used[x] for x in c), c))
+        chosen.append(set(best))
+        for x in best:
+            used[x] += 1
+    return [sorted(c) for c in chosen]
+
+
+def area_nearby(a):
+    """Οι υπόλοιπες περιοχές, από την πιο κοντινή στην πιο μακρινή."""
+    others = [x for x in C.AREAS if x["slug"] != a["slug"]]
+    return sorted(others, key=lambda x: _km(a["lat"], a["lng"], x["lat"], x["lng"]))[:5]
+
+
+def area_h1(a):
+    return (f"Κέντρο αισθητικής σ{a['acc']}" if a.get("home")
+            else f"Κέντρο αισθητικής κοντά σ{a['acc']}")
+
+
+def area_line(a):
+    """Μία γραμμή για λίστες: απόσταση και κατεύθυνση, ή «ο χώρος είναι εδώ»."""
+    if a.get("home"):
+        return f"Ο χώρος είναι εδώ: {C.STREET}, {C.FLOOR}."
+    return (f"{km_txt(area_km(a)).capitalize()} σε ευθεία από τον χώρο, προς "
+            f"τα {area_dir(a)} · {a['muni']}.")
+
+
+def build_areas(css, js):
+    hub = f"/{C.AREAS_SLUG}/"
+    n = len(C.AREAS)
+    topic_pick = spread(len(C.SERVICES), 6, n)
+    faq_pick = spread(len(C.AREA_FAQ), 3, n)
+    addr = f"{C.STREET}, {C.FLOOR}"
+    access = (f"Ο χώρος είναι στη {C.STREET.replace('Λεωφόρος', 'Λεωφόρο')}, "
+              f"στα {C.AREA}, στον 1ο όροφο. Η πρόσβαση γίνεται από τη "
+              "Λεωφόρο Λαυρίου και από την Αττική Οδό, έξοδος Παιανίας, και "
+              "υπάρχει ελεύθερη στάθμευση στον δρόμο, μπροστά από τον χώρο.")
+
+    for i, a in enumerate(C.AREAS):
+        path = C.area_url(a)
+        home = bool(a.get("home"))
+        km = km_txt(area_km(a))
+        way = area_dir(a)
+        h1 = area_h1(a)
+
+        if home:
+            lede = (f"{C.BRAND}: κέντρο αισθητικής και spa στα {C.AREA}, "
+                    f"{addr}.")
+            where = (f"<p>{e(a['note'])}</p>")
+            local_q = (f"Πού βρίσκεται το {C.BRAND} στα {C.AREA};",
+                       f"Στη {C.STREET.replace('Λεωφόρος', 'Λεωφόρο')}, "
+                       f"στον 1ο όροφο, {C.AREA} {C.POSTAL}.")
+            how_h2 = "Πώς θα έρθετε"
+            maps = f"https://www.google.com/maps/search/?api=1&amp;query={C.MAPS_Q}"
+            maps_label = "Ο χώρος στον χάρτη"
+            desc = (f"Κέντρο αισθητικής στα {C.AREA}: {C.BRAND}, {addr}. "
+                    f"Πρόσωπο, σώμα, αποτρίχωση, spa. Ραντεβού {C.PHONE_TXT}.")
+            dist_facts = (f"<div><dt>Η περιοχή</dt><dd>{e(a['name'])}, "
+                          f"{e(a['muni'])}</dd></div>")
+        else:
+            lede = (f"{C.BRAND}: κέντρο αισθητικής και spa στα {C.AREA}, "
+                    f"{addr} — {km} σε ευθεία από {a['acc']}.")
+            where = (f"<p>Το {e(C.BRAND)} δεν βρίσκεται μέσα σ{e(a['acc'])}: ο "
+                     f"χώρος είναι στα {e(C.AREA)}, {e(addr)}. Το κέντρο "
+                     f"{e(a['gen'])} απέχει {km} σε ευθεία από τον χώρο, προς "
+                     f"τα {way}.</p><p>{e(a['note'])}</p>")
+            local_q = (f"Πού βρίσκεται το {C.BRAND} σε σχέση με {a['acc']};",
+                       f"Στα {C.AREA}, {addr}. Το κέντρο {a['gen']} απέχει "
+                       f"{km} σε ευθεία από τον χώρο, προς τα {way}.")
+            how_h2 = f"Πώς θα έρθετε από {a['acc']}"
+            origin = f"{a['name']}, {C.REGION}".replace(" ", "+")
+            maps = ("https://www.google.com/maps/dir/?api=1"
+                    f"&amp;origin={origin}&amp;destination={C.MAPS_Q}")
+            maps_label = f"Οδηγίες από {a['acc']} στον χάρτη"
+            desc = (f"Κέντρο αισθητικής κοντά σ{a['acc']}: {C.BRAND}, "
+                    f"{C.STREET}, {C.AREA}, {km} σε ευθεία. "
+                    f"Ραντεβού {C.PHONE_TXT}.")
+            dist_facts = (
+                f"<div><dt>Απόσταση από {e(a['acc'])}</dt>"
+                f"<dd>{km.capitalize()} σε ευθεία</dd></div>"
+                f"<div><dt>Κατεύθυνση</dt><dd>{e(a['name'])}: {way} του "
+                f"χώρου</dd></div>"
+                f"<div><dt>Η περιοχή</dt><dd>{e(a['name'])}, {e(a['muni'])}"
+                f"</dd></div>")
+
+        near = " · ".join(
+            f'<a href="{C.area_url(x)}">{e(x["name"])}</a>'
+            for x in area_nearby(a))
+
+        faq = [local_q] + [C.AREA_FAQ[j] for j in faq_pick[i]]
+        faq_html = ('<h2 id="faq">Συχνές ερωτήσεις</h2><div class="faq">'
+                    + "".join(f"<details><summary>{e(q)}</summary>"
+                              f"<p>{e(ans)}</p></details>" for q, ans in faq)
+                    + "</div>")
+
+        cards = ""
+        for j in topic_pick[i]:
+            x = C.SERVICES[j]
+            cards += (f'<a href="{C.service_url(x)}"><h3>{e(x["title"])}</h3>'
+                      f'<p>{e(x["short"])}</p><span>Δείτε τη θεραπεία</span></a>')
+
+        body = f"""
+<section class="phead">
+  <div class="wrap">
+    <p class="crumb">
+      <a href="/">Αρχική</a><span>/</span>
+      <a href="{hub}">Περιοχές</a><span>/</span>{e(a['name'])}
+    </p>
+      <h1 class="display d-l">{e(h1)}</h1>
+      <p class="lede">{e(lede)}</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="pbody">
+      <div class="prose">
+        <h2>Πού βρισκόμαστε</h2>
+        {where}
+        <p>Η ομάδα του χώρου αποτελείται από {e(C.TEAM)}. Κάθε πρόγραμμα
+        ξεκινά με εκτίμηση από κοντά, και οι
+        <a href="/therapeies/">θεραπείες</a> καλύπτουν πρόσωπο, σώμα,
+        αποτρίχωση και spa.</p>
+
+        <h2>{e(how_h2)}</h2>
+        <p>{e(access)}</p>
+        <p><a href="{maps}" target="_blank" rel="noopener">{e(maps_label)}</a></p>
+        <p>Κοντινές περιοχές: {near}. Όλες μαζί στη σελίδα
+        <a href="{hub}">Περιοχές</a>.</p>
+
+        {faq_html}
+      </div>
+      <aside class="pbody__side">
+        <dl class="facts">
+          <div><dt>Διεύθυνση</dt><dd>{e(addr)}, {e(C.AREA)} {e(C.POSTAL)}</dd></div>
+          {dist_facts}
+          <div><dt>Ραντεβού</dt><dd><a href="tel:{C.PHONE_TEL}">{e(C.PHONE_TXT)}</a></dd></div>
+        </dl>
+        <div class="callout">
+          <strong>Κλείστε ραντεβού</strong>
+          <p>Η εκτίμηση γίνεται πάντα από κοντά. Τηλεφωνήστε μας και θα βρούμε
+          μαζί τι είναι το σωστό για εσάς.</p>
+          <div class="btns">
+            <a class="btn btn--light" href="tel:{C.PHONE_TEL}">
+              <span>{e(C.PHONE_TXT)}</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark sec--tight">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="display d-m">Θεραπείες</h2>
+      <p>Έξι από τις θεραπείες του χώρου. Ποια ταιριάζει σε εσάς το βλέπουμε
+      μαζί, στο πρώτο ραντεβού.</p>
+    </div>
+    <div class="feat">{cards}</div>
+    <div class="btns btns--mid" style="margin-top:clamp(2rem,3.5vw,3rem)">
+      <a class="btn btn--wire" href="/therapeies/"><span>Όλες οι θεραπείες</span></a>
+    </div>
+  </div>
+</section>
+
+{cta_block("Κλείστε το <em>πρώτο σας ραντεβού</em>",
+           "Το πρώτο ραντεβού είναι εκτίμηση και κουβέντα για το τι έχει νόημα "
+           "να γίνει — όχι υποχρέωση για πακέτο.")}
+"""
+        render(path, f"Κέντρο αισθητικής {a['name']} | {C.BRAND}", desc, body,
+               jsonld=graph(
+                   crumbs_ld([("/", "Αρχική"), (hub, "Περιοχές"),
+                              (path, a["name"])]),
+                   {"@type": "WebPage", "@id": C.SITE_URL + path + "#webpage",
+                    "url": C.SITE_URL + path, "name": h1,
+                    "inLanguage": "el-GR",
+                    "isPartOf": {"@id": C.SITE_URL + "/#website"},
+                    "about": {"@id": C.SITE_URL + "/#business"},
+                    "spatialCoverage": {
+                        "@type": "Place", "name": a["name"],
+                        "geo": {"@type": "GeoCoordinates",
+                                "latitude": a["lat"], "longitude": a["lng"]},
+                        "containedInPlace": {"@type": "AdministrativeArea",
+                                             "name": a["muni"]}}},
+                   {"@type": "FAQPage", "@id": C.SITE_URL + path + "#faq",
+                    "mainEntity": [
+                        {"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                        for q, ans in faq]},
+               ),
+               priority="0.8", css=css, js=js)
+
+    # ---- η συγκεντρωτική σελίδα
+    ordered = sorted(C.AREAS, key=lambda a: (not a.get("home"), area_km(a)))
+    rows = ""
+    for a in ordered:
+        rows += (f'<a href="{C.area_url(a)}"><h3>{e(a["name"])}</h3>'
+                 f'<p>{e(area_line(a))}</p>'
+                 f'<span>{e(area_h1(a))}</span></a>')
+    names = ", ".join(a["name"] for a in ordered if not a.get("home"))
+    body = f"""
+<section class="phead">
+  <div class="wrap">
+    <p class="crumb"><a href="/">Αρχική</a><span>/</span>Περιοχές</p>
+      <h1 class="display d-l">Κέντρο αισθητικής για τα {e(C.AREA)} και τις γύρω περιοχές</h1>
+      <p class="lede">Ένας χώρος, στα {e(C.AREA)}. Εδώ θα δείτε πόσο απέχει
+      από κάθε γειτονική περιοχή και πώς θα έρθετε.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:clamp(2.5rem,5vw,4rem)">
+  <div class="wrap">
+    <div class="prose" style="max-width:62ch;padding-bottom:clamp(2rem,4vw,3rem)">
+      <p>Το {e(C.BRAND)} έχει έναν μόνο χώρο: {e(addr)}, {e(C.AREA)}
+      {e(C.POSTAL)}. Δεν υπάρχει υποκατάστημα σε άλλη περιοχή. Οι αποστάσεις
+      παρακάτω είναι κατά προσέγγιση και σε ευθεία γραμμή, από το κέντρο
+      κάθε περιοχής ως τον χώρο· η πραγματική διαδρομή είναι μεγαλύτερη.</p>
+      <p>{e(access)}</p>
+    </div>
+    <div class="sec__head">
+      <h2 class="display d-m">οι περιοχές <i>και οι αποστάσεις</i></h2>
+    </div>
+    <div class="feat">{rows}</div>
+  </div>
+</section>
+
+{cta_block("Ρωτήστε πρώτα.",
+           "Ένα τηλεφώνημα αρκεί για να καταλάβετε αν αυτό που ψάχνετε γίνεται "
+           "εδώ και τι περιλαμβάνει.")}
+"""
+    render(hub, f"Περιοχές που εξυπηρετούμε | {C.BRAND}",
+           f"{C.BRAND}, κέντρο αισθητικής στα {C.AREA}: αποστάσεις και "
+           f"πρόσβαση από τις γύρω περιοχές — {names}.",
+           body,
+           jsonld=graph(
+               crumbs_ld([("/", "Αρχική"), (hub, "Περιοχές")]),
+               {"@type": "CollectionPage", "name": "Περιοχές",
+                "url": C.SITE_URL + hub,
+                "isPartOf": {"@id": C.SITE_URL + "/#website"},
+                "about": {"@id": C.SITE_URL + "/#business"},
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": k + 1,
+                         "name": area_h1(a),
+                         "url": C.SITE_URL + C.area_url(a)}
+                        for k, a in enumerate(ordered)]}},
+           ),
+           priority="0.7", css=css, js=js)
+
+
 # ---------------------------------------------------------- βοηθητικά αρχ. --
 def build_sitemap():
     urls = ""
@@ -1336,8 +1647,10 @@ python3 _build/build.py    # κάθε φορά
 ## Σελίδες
 
 {n_pages} σελίδες: αρχική, ευρετήριο θεραπειών,
-{len(C.SERVICES)} σελίδες θεραπειών, προφίλ, ο χώρος, επικοινωνία και δύο
-νομικές σελίδες, συν `404.html`. Δεν υπάρχει φόρμα πουθενά: τα ραντεβού
+{len(C.SERVICES)} σελίδες θεραπειών, προφίλ, ο χώρος, επικοινωνία,
+{len(C.AREAS)} τοπικές σελίδες «κέντρο αισθητικής <περιοχή>» με μία συγκεντρωτική
+(`/{C.AREAS_SLUG}/`, δεδομένα στο `AREAS` του `content.py`) και δύο νομικές
+σελίδες, συν `404.html`. Δεν υπάρχει φόρμα πουθενά: τα ραντεβού
 κλείνονται τηλεφωνικά, οπότε ο ιστότοπος δεν συλλέγει κανένα προσωπικό δεδομένο
 και δεν εξαρτάται από υπηρεσία τρίτου.
 
@@ -1421,6 +1734,7 @@ def main():
     build_profil(css, js)
     build_choros(css, js)
     build_contact(css, js)
+    build_areas(css, js)
     build_legal(css, js)
     build_404(css, js)
 
@@ -1430,7 +1744,7 @@ def main():
     build_apple_icon()
     build_readme(css, js)
 
-    write(".gitignore", ".DS_Store\n__pycache__/\n.vercel\n.env*\n")
+    write(".gitignore", ".DS_Store\n__pycache__/\n.vercel\n.env*\n_build/seo/\n")
     with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
         json.dump(LASTMOD, f, ensure_ascii=False, indent=1, sort_keys=True)
 
