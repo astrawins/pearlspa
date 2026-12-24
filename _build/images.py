@@ -138,6 +138,10 @@ ASSETS = {
     "medika-rf":           ("medika-rf.jpg",           SQUARE, [560]),
     "medika-ultrasound":   ("medika-ultrasound.jpg",   SQUARE, [560]),
     "medika-dermomassage": ("medika-dermomassage.jpg", SQUARE, [560]),
+    "ems-vector":            ("ems-vector.jpg",            WIDE, [720, 1440]),
+    "ems-vector-applicator": ("ems-vector-applicator.jpg", SQUARE, [560]),
+    "ems-vector-heads":      ("ems-vector-heads.jpg",      SQUARE, [560]),
+    "ems-vector-front":      ("ems-vector-front.jpg",      SQUARE, [560]),
 
     # θεραπείες — spa και ευεξία
     "spa":             ("pearl6.jpg",           WIDE, [720, 1440]),
