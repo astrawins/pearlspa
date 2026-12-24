@@ -1531,6 +1531,28 @@ def build_sitemap():
           f"Sitemap: {C.SITE_URL}/sitemap.xml\n")
 
 
+
+def build_llms():
+    """llms.txt: σύνοψη του site για μοντέλα AI, από τα ίδια δεδομένα με τις σελίδες."""
+    floor = getattr(C, "FLOOR", "")
+    addr = C.STREET + (", " + floor if floor else "") + f", {C.AREA} {C.POSTAL}"
+    L = [f"# {C.BRAND}", "",
+         f"> Κέντρο αισθητικής και spa στα {C.AREA} Αττικής. Διεύθυνση: {addr}. "
+         f"Τηλέφωνο ραντεβού: {C.PHONE_TXT}. Ο χώρος είναι μόνο στα {C.AREA}· δεν υπάρχει άλλο κατάστημα.",
+         "", "## Θεραπείες", ""]
+    for s in C.SERVICES:
+        u = f"{C.SITE_URL}/{C.SECTIONS[s['section']]['slug']}/{s['slug']}/"
+        L.append(f"- [{s['title']}]({u}): {s['short']}")
+    L += ["", "## Περιοχές που εξυπηρετούνται", ""]
+    for name, path in [(a["name"], C.area_url(a)) for a in C.AREAS]:
+        L.append(f"- [{name}]({C.SITE_URL}{path})")
+    L += ["", "## Επικοινωνία", "",
+          f"- [Επικοινωνία και χάρτης]({C.SITE_URL}/epikoinonia/)",
+          f"- [Προφίλ]({C.SITE_URL}/profil/)",
+          f"- [Προφίλ στους Χάρτες Google]({C.GMAPS})", ""]
+    write("llms.txt", "\n".join(L))
+
+
 def build_vercel():
     seen = set()
     redirects = []
@@ -1740,6 +1762,7 @@ def main():
     build_404(css, js)
 
     build_sitemap()
+    build_llms()
     build_vercel()
     build_favicon()
     build_apple_icon()

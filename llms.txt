@@ -1,0 +1,36 @@
+# Pearl Beauty ’n’ Spa
+
+> Κέντρο αισθητικής και spa στα Γλυκά Νερά Αττικής. Διεύθυνση: Λεωφόρος Λαυρίου 162, 1ος όροφος, Γλυκά Νερά 15354. Τηλέφωνο ραντεβού: 211 102 1690. Ο χώρος είναι μόνο στα Γλυκά Νερά· δεν υπάρχει άλλο κατάστημα.
+
+## Θεραπείες
+
+- [Αισθητική προσώπου](https://www.pearlspa.gr/therapeies/aisthitiki-prosopou/): Καθαρισμός, ενυδάτωση, αντιγήρανση, ακμή και θεραπείες ματιών — με διάγνωση δέρματος πριν από κάθε πρωτόκολλο.
+- [Hydrafacial](https://www.pearlspa.gr/therapeies/hydrafacial/): Καθαρισμός, απολέπιση, εξαγωγή και ενυδάτωση σε μία συνεδρία, με σύστημα υποπίεσης και ορούς.
+- [Peeling προσώπου](https://www.pearlspa.gr/therapeies/peeling/): Ελεγχόμενη, επιφανειακή απολέπιση που αφαιρεί τα νεκρά κύτταρα και αφήνει από κάτω πιο ομοιόμορφο δέρμα.
+- [RF — ραδιοσυχνότητες](https://www.pearlspa.gr/therapeies/rf/): Θέρμανση των βαθύτερων στρωμάτων του δέρματος με ραδιοσυχνότητες, για άμεση σύσφιξη και νέο κολλαγόνο.
+- [HIFU — σύσφιξη με υπερήχους](https://www.pearlspa.gr/therapeies/hifu/): Εστιασμένοι υπέρηχοι υψηλής έντασης που δρουν σε βάθος, για σύσφιξη χωρίς τομή και χωρίς χρόνο αποκατάστασης.
+- [Μη ενέσιμη μεσοθεραπεία BTL](https://www.pearlspa.gr/therapeies/mi-enesimi-mesotherapeia-btl/): Ηλεκτροδιαπερατότητα: οι πόροι ανοίγουν προσωρινά με ηλεκτρικές κυματομορφές και οι δραστικές ουσίες μπαίνουν χωρίς βελόνα.
+- [Αισθητική σώματος](https://www.pearlspa.gr/therapeies/aisthitiki-somatos/): Λιποδιάλυση, κυτταρίτιδα και σύσφιξη, με συνδυασμό μηχανημάτων και χειρωνακτικών τεχνικών.
+- [Κρυολιπόλυση](https://www.pearlspa.gr/therapeies/kryolipolysi/): Ελεγχόμενη ψύξη που στοχεύει επιλεκτικά τα λιποκύτταρα στο τοπικό πάχος, χωρίς νυστέρι και χωρίς αναισθησία.
+- [Lipolaser](https://www.pearlspa.gr/therapeies/lipolaser/): Laser χαμηλής ισχύος που κάνει τα λιποκύτταρα να απελευθερώσουν το περιεχόμενό τους, για να το κάψει μετά ο μεταβολισμός.
+- [Medika Premium Body](https://www.pearlspa.gr/therapeies/medika-premium-body/): Πολυμηχάνημα αισθητικής με RF και laser διόδου, υπερήχους με υπέρυθρες και dermomassage — σύσφιξη, τοπικό λίπος και κυτταρίτιδα από μία κονσόλα.
+- [EMS — μυϊκή ενδυνάμωση](https://www.pearlspa.gr/therapeies/ems/): Ηλεκτρομαγνητική διέγερση των μυών με το Vector Q-4 Max: τέσσερις κεφαλές, 30 λεπτά, για κοιλιά, γλουτούς, μηρούς και χέρια.
+- [Laser αποτρίχωση](https://www.pearlspa.gr/therapeies/laser-apotrixosi/): Διοδικό laser που στοχεύει τη μελανίνη της τρίχας και εξουδετερώνει τα κύτταρα που την αναγεννούν.
+- [Αποτρίχωση & φωταποτρίχωση](https://www.pearlspa.gr/therapeies/apotrixosi/): Από την κλασική αποτρίχωση με κερί ως τη φωταποτρίχωση και το διοδικό laser.
+- [Θεραπείες spa & ολιστική αισθητική](https://www.pearlspa.gr/therapeies/therapeies-spa/): Ayurveda, αρωματοθεραπεία και ολιστικές θεραπείες — το κομμάτι του χώρου που δεν μετριέται σε εκατοστά.
+- [Διαιτολογικό τμήμα](https://www.pearlspa.gr/therapeies/diatrofi/): Μετρήσεις σύστασης σώματος, μέτρηση μεταβολισμού και παρακολούθηση — με πλάνο που αντέχει πέρα από τον πρώτο μήνα.
+
+## Περιοχές που εξυπηρετούνται
+
+- [Γλυκά Νερά](https://www.pearlspa.gr/kentro-aisthitikis-glyka-nera/)
+- [Παλλήνη](https://www.pearlspa.gr/kentro-aisthitikis-pallini/)
+- [Γέρακας](https://www.pearlspa.gr/kentro-aisthitikis-gerakas/)
+- [Παιανία](https://www.pearlspa.gr/kentro-aisthitikis-paiania/)
+- [Κάντζα](https://www.pearlspa.gr/kentro-aisthitikis-kantza/)
+- [Ανθούσα](https://www.pearlspa.gr/kentro-aisthitikis-anthousa/)
+
+## Επικοινωνία
+
+- [Επικοινωνία και χάρτης](https://www.pearlspa.gr/epikoinonia/)
+- [Προφίλ](https://www.pearlspa.gr/profil/)
+- [Προφίλ στους Χάρτες Google](https://maps.google.com/?cid=687188949386905326)
