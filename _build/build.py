@@ -1422,7 +1422,7 @@ def main():
     build_apple_icon()
     build_readme(css, js)
 
-    write(".gitignore", ".DS_Store\n__pycache__/\n.vercel\n")
+    write(".gitignore", ".DS_Store\n__pycache__/\n.vercel\n.env*\n")
     with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
         json.dump(LASTMOD, f, ensure_ascii=False, indent=1, sort_keys=True)
 
