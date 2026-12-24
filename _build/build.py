@@ -452,6 +452,13 @@ def build_home(css, js):
   </div>
 </a>"""
 
+    # η ταινία θεραπειών κάτω από το hero (το δεύτερο αντίγραφο κλείνει τον κύκλο)
+    tick = "".join(f'<a href="{C.service_url(x)}">{e(x["title"])}</a><i>✦</i>'
+                   for x in C.SERVICES)
+    tick_dup = "".join(
+        f'<a href="{C.service_url(x)}" aria-hidden="true" tabindex="-1">{e(x["title"])}</a>'
+        f'<i aria-hidden="true">✦</i>' for x in C.SERVICES)
+
     doors = ""
     for d in C.DOORS:
         doors += f"""
@@ -512,6 +519,10 @@ def build_home(css, js):
     <p class="hero__where rise rise--3">{e(C.STREET)} · {e(C.AREA)} {e(C.POSTAL)}</p>
   </div>
 </section>
+
+<div class="tick" aria-label="Οι θεραπείες μας">
+  <div class="tick__in">{tick}{tick_dup}</div>
+</div>
 
 <section class="sec">
   <div class="wrap">

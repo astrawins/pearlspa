@@ -202,4 +202,73 @@
     });
   }
 
+  /* ---------------------------------------------- futuristic πινελιές ---- */
+  if (!calm) {
+    /* οι λέξεις του κεντρικού τίτλου ανεβαίνουν μία μία */
+    var h1 = document.querySelector('.hero h1');
+    if (h1) {
+      var n = 0;
+      var wrap = function (node) {
+        each(Array.prototype.slice.call(node.childNodes), function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              var w = document.createElement('span'); w.className = 'w';
+              var inner = document.createElement('span');
+              inner.textContent = part; inner.style.setProperty('--i', n++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            node.replaceChild(frag, c);
+          } else if (c.nodeType === 1) { wrap(c); }
+        });
+      };
+      wrap(h1);
+      h1.classList.remove('rise');
+      h1.classList.add('fx-words');
+    }
+  }
+
+  if (fine && !calm) {
+    /* το φως του hero γέρνει προς τον δείκτη */
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--hx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        hero.style.setProperty('--hy', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+    }
+
+    /* λάμψη στις κάρτες */
+    each(document.querySelectorAll('.card2,.door'), function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* δακτύλιος δείκτη */
+    var cur = document.createElement('div');
+    cur.className = 'cur';
+    cur.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cur);
+    var tx = 0, ty = 0, cx = 0, cy = 0, moving = false;
+    var loop = function () {
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) requestAnimationFrame(loop);
+      else moving = false;
+    };
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      cur.classList.add('is-on');
+      cur.classList.toggle('is-hot', !!(e.target.closest && e.target.closest('a,button,summary')));
+      if (!moving) { moving = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { cur.classList.remove('is-on'); });
+  }
+
 })();
