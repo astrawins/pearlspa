@@ -1179,6 +1179,7 @@ def service_url(s):
 # -> τα νέα. Κρατούν το SEO που έχει χτιστεί. Οι ιατρικές θεραπείες που δεν
 # προσφέρονται πια οδηγούν στο ευρετήριο θεραπειών.
 _T = "/therapeies/"
+MEDI = "https://www.medipearl.gr/therapeies/"
 REDIRECTS = [
     # σελίδες
     ("/%cf%80%cf%81%ce%bf%cf%86%ce%af%ce%bb/", "/profil/"),
@@ -1196,7 +1197,7 @@ REDIRECTS = [
     ("/prosfores/", "/"),
 
     # οι δύο παλιές ενότητες
-    ("/medi-pearl/", _T),
+    ("/medi-pearl/", "https://www.medipearl.gr/"),
     ("/pearl-spa/", _T),
 
     # θεραπείες που παραμένουν, από το παλιό Medi Pearl
@@ -1224,20 +1225,20 @@ REDIRECTS = [
     ("/pearl-spa/therapeies-spa/", _T + "therapeies-spa/"),
     ("/pearl-spa/diatrofi/", _T + "diatrofi/"),
 
-    # ιατρικές θεραπείες που δεν προσφέρονται πια -> ευρετήριο
-    ("/medi-pearl/botox/", _T),
-    ("/medi-pearl/fillers-yalouronikou/", _T),
-    ("/medi-pearl/fillers-%cf%85%ce%b1%ce%bb%ce%bf%cf%85%cf%81%ce%bf%ce%bd%ce%b9%ce%ba%ce%bf%cf%8d/", _T),
-    ("/medi-pearl/fillers-υαλουρονικού/", _T),
-    ("/medi-pearl/mesotherapeia-prp/", _T),
-    ("/medi-pearl/%ce%b8%ce%b5%cf%81%ce%b1%cf%80%ce%b5%ce%af%ce%b1-prp/", _T),
-    ("/medi-pearl/θεραπεία-prp/", _T),
-    ("/medi-pearl/nimata-thread-lift/", _T),
-    ("/medi-pearl/therapeia-trixoptosis/", _T),
-    ("/medi-pearl/dermatologia/", _T),
-    ("/medi-pearl/iatrikes-therapeies-prosopou/", _T),
+    # ιατρικές θεραπείες: έχουν πλέον δικό τους site, medipearl.gr
+    ("/medi-pearl/botox/", MEDI + "botox/"),
+    ("/medi-pearl/fillers-yalouronikou/", MEDI + "fillers-yalouronikou/"),
+    ("/medi-pearl/fillers-%cf%85%ce%b1%ce%bb%ce%bf%cf%85%cf%81%ce%bf%ce%bd%ce%b9%ce%ba%ce%bf%cf%8d/", MEDI + "fillers-yalouronikou/"),
+    ("/medi-pearl/fillers-υαλουρονικού/", MEDI + "fillers-yalouronikou/"),
+    ("/medi-pearl/mesotherapeia-prp/", MEDI + "mesotherapeia-prp/"),
+    ("/medi-pearl/%ce%b8%ce%b5%cf%81%ce%b1%cf%80%ce%b5%ce%af%ce%b1-prp/", MEDI + "mesotherapeia-prp/"),
+    ("/medi-pearl/θεραπεία-prp/", MEDI + "mesotherapeia-prp/"),
+    ("/medi-pearl/nimata-thread-lift/", MEDI + "nimata-thread-lift/"),
+    ("/medi-pearl/therapeia-trixoptosis/", MEDI + "therapeia-trixoptosis/"),
+    ("/medi-pearl/dermatologia/", MEDI + "dermatologia/"),
+    ("/medi-pearl/iatrikes-therapeies-prosopou/", MEDI + "iatrikes-therapeies-prosopou/"),
     ("/medi-pearl/%ce%ba%ce%b1%ce%bb%ce%bb%cf%85%ce%bd%cf%84%ce%b9%ce%ba%ce%ad%cf%82-%ce%b9%ce%b1%cf%84%cf%81%ce%b9%ce%ba%ce%ad%cf%82-%ce%b8%ce%b5%cf%81%ce%b1%cf%80%ce%b5%ce%af%ce%b5%cf%82-%cf%80%cf%81%ce%bf%cf%83/",
-     _T),
+     MEDI + "iatrikes-therapeies-prosopou/"),
 ]
 
 

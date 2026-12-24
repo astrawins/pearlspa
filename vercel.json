@@ -71,7 +71,7 @@
     },
     {
       "source": "/medi-pearl/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/",
       "permanent": true
     },
     {
@@ -176,62 +176,62 @@
     },
     {
       "source": "/medi-pearl/botox/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/botox/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/fillers-yalouronikou/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/fillers-yalouronikou/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/fillers-%cf%85%ce%b1%ce%bb%ce%bf%cf%85%cf%81%ce%bf%ce%bd%ce%b9%ce%ba%ce%bf%cf%8d/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/fillers-yalouronikou/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/fillers-υαλουρονικού/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/fillers-yalouronikou/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/mesotherapeia-prp/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/mesotherapeia-prp/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/%ce%b8%ce%b5%cf%81%ce%b1%cf%80%ce%b5%ce%af%ce%b1-prp/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/mesotherapeia-prp/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/θεραπεία-prp/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/mesotherapeia-prp/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/nimata-thread-lift/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/nimata-thread-lift/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/therapeia-trixoptosis/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/therapeia-trixoptosis/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/dermatologia/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/dermatologia/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/iatrikes-therapeies-prosopou/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/iatrikes-therapeies-prosopou/",
       "permanent": true
     },
     {
       "source": "/medi-pearl/%ce%ba%ce%b1%ce%bb%ce%bb%cf%85%ce%bd%cf%84%ce%b9%ce%ba%ce%ad%cf%82-%ce%b9%ce%b1%cf%84%cf%81%ce%b9%ce%ba%ce%ad%cf%82-%ce%b8%ce%b5%cf%81%ce%b1%cf%80%ce%b5%ce%af%ce%b5%cf%82-%cf%80%cf%81%ce%bf%cf%83/",
-      "destination": "/therapeies/",
+      "destination": "https://www.medipearl.gr/therapeies/iatrikes-therapeies-prosopou/",
       "permanent": true
     }
   ],
