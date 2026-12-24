@@ -28,7 +28,30 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "_build")
 TODAY = date.today().isoformat()
 
-PAGES = []          # (path, lastmod_priority) για το sitemap
+PAGES = []          # (path, priority, lastmod) για το sitemap
+LASTMOD_FILE = os.path.join(BUILD, "lastmod.json")
+try:
+    with open(LASTMOD_FILE, encoding="utf-8") as _f:
+        LASTMOD = json.load(_f)
+except FileNotFoundError:
+    LASTMOD = {}
+# LASTMOD_SEED=YYYY-MM-DD: γράφει αυτή την ημερομηνία σε όλες τις σελίδες
+# (μόνο για την πρώτη καταγραφή ενός ήδη δημοσιευμένου site).
+SEED = os.environ.get("LASTMOD_SEED")
+
+
+def lastmod(path, *parts):
+    """Ημερομηνία τελευταίας πραγματικής αλλαγής της σελίδας."""
+    h = hashlib.sha1("\x00".join(parts).encode("utf-8")).hexdigest()[:16]
+    old = LASTMOD.get(path)
+    if SEED:
+        day = SEED
+    elif old and old[0] == h:
+        day = old[1]
+    else:
+        day = TODAY
+    LASTMOD[path] = [h, day]
+    return day
 
 
 # ------------------------------------------------------------- βοηθητικά ---
@@ -168,7 +191,7 @@ def footer():
     col_html = ""
     for title, items in cols:
         li = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items)
-        col_html += f"<div><h4>{e(title)}</h4><ul>{li}</ul></div>"
+        col_html += f'<div><p class="foot__h">{e(title)}</p><ul>{li}</ul></div>'
 
     hours = ""
     if C.HOURS:
@@ -219,6 +242,8 @@ def render(path, title, desc, body, jsonld=None, og_img="og", priority="0.7",
         ld = ('<script type="application/ld+json">'
               + json.dumps(jsonld, ensure_ascii=False, separators=(",", ":"))
               + "</script>")
+    day = lastmod(path, title, desc, body, ld)
+    body = body.replace("{{LASTMOD}}", day)
     doc = f"""<!doctype html>
 <html lang="el">
 <head>
@@ -227,8 +252,12 @@ def render(path, title, desc, body, jsonld=None, og_img="og", priority="0.7",
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#000000">
+<meta name="geo.region" content="GR-I">
+<meta name="geo.placename" content="{e(C.AREA)}">
+<meta name="geo.position" content="{C.GEO[0]};{C.GEO[1]}">
+<meta name="ICBM" content="{C.GEO[0]}, {C.GEO[1]}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
 <meta property="og:site_name" content="{e(C.BRAND)}">
@@ -255,7 +284,7 @@ def render(path, title, desc, body, jsonld=None, og_img="og", priority="0.7",
 </body>
 </html>"""
     write(os.path.join(path.strip("/"), "index.html") if path != "/" else "index.html", doc)
-    PAGES.append((path, priority))
+    PAGES.append((path, priority, day))
 
 
 # --------------------------------------------------------------- JSON-LD ---
@@ -565,9 +594,9 @@ def build_home(css, js):
            "να γίνει — όχι υποχρέωση για πακέτο.")}
 """
     render("/", f"{C.BRAND} | Κέντρο αισθητικής & spa στα Γλυκά Νερά",
-           "Αισθητική προσώπου και σώματος, αποτρίχωση, θεραπείες spa και "
-           "διατροφική υποστήριξη στα Γλυκά Νερά. HIFU, Hydrafacial, RF, laser "
-           "αποτρίχωση, κρυολιπόλυση, ayurveda. Ραντεβού τηλεφωνικά.",
+           "Κέντρο αισθητικής και spa στα Γλυκά Νερά: πρόσωπο, σώμα, laser "
+           "αποτρίχωση, HIFU, Hydrafacial, RF, κρυολιπόλυση, ayurveda. "
+           "Ραντεβού τηλεφωνικά.",
            body,
            jsonld=graph(
                business_ld(),
@@ -646,6 +675,13 @@ def build_service(s, css, js):
         rel += (f'<a href="{xh}"><h3>{e(x["title"])}</h3>'
                 f'<p>{e(x["short"])}</p><span>Δείτε τη θεραπεία</span></a>')
 
+    faq_html = ""
+    if s.get("faq"):
+        faq_html = ('<h2 id="faq">Συχνές ερωτήσεις</h2><div class="faq">'
+                    + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>"
+                              for q, a in s["faq"])
+                    + "</div>")
+
     body = f"""
 <section class="phead">
   <div class="wrap">
@@ -668,7 +704,7 @@ def build_service(s, css, js):
 <section class="sec">
   <div class="wrap">
     <div class="pbody">
-      <div class="prose">{s["body"]}</div>
+      <div class="prose">{s["body"]}{faq_html}</div>
       <aside class="pbody__side">
         <dl class="facts">{facts}</dl>
         <div class="callout">
@@ -697,7 +733,14 @@ def build_service(s, css, js):
 </section>
 """
     ld_type = "Service"
-    render(path, f"{s['title']} | {sec['title']} — {C.BRAND}",
+    faq_ld = []
+    if s.get("faq"):
+        faq_ld = [{"@type": "FAQPage", "@id": C.SITE_URL + path + "#faq",
+                   "mainEntity": [
+                       {"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}}
+                       for q, a in s["faq"]]}]
+    render(path, s.get("seo_title") or f"{s['title']} | {sec['title']} — {C.BRAND}",
            s["short"][:155], body,
            jsonld=graph(
                crumbs_ld([("/", "Αρχική"), (f"/{sec['slug']}/", sec["title"]),
@@ -707,6 +750,7 @@ def build_service(s, css, js):
                 "description": s["short"],
                 "image": og_url(s["img"]),
                 "provider": {"@id": C.SITE_URL + "/#business"}},
+               *faq_ld,
            ),
            og_img=s["img"], priority="0.8", css=css, js=js)
 
@@ -848,9 +892,9 @@ def build_profil(css, js):
            "Το πρώτο ραντεβού είναι εκτίμηση και ενημέρωση. Χωρίς δέσμευση.")}
 """
     render("/profil/", f"Προφίλ | {C.BRAND}",
-           "Το Pearl Beauty ’n’ Spa στα Γλυκά Νερά: κέντρο αισθητικής προσώπου "
-           "και σώματος, αποτρίχωσης και spa, με ομάδα από αισθητικούς, "
-           "φυσικοθεραπευτές, γυμναστές και διαιτολόγο.",
+           "Το Pearl Beauty ’n’ Spa στα Γλυκά Νερά: αισθητική προσώπου και "
+           "σώματος, αποτρίχωση και spa, με αισθητικούς, φυσικοθεραπευτές, "
+           "γυμναστές και διαιτολόγο.",
            body,
            jsonld=graph(crumbs_ld([("/", "Αρχική"), ("/profil/", "Προφίλ")]),
                         {"@type": "AboutPage", "url": C.SITE_URL + "/profil/",
@@ -1109,14 +1153,14 @@ def build_legal(css, js):
   <div class="wrap">
     <p class="crumb"><a href="/">Αρχική</a><span>/</span>{e(title)}</p>
       <h1 class="display d-l">{e(title)}</h1>
-      <p class="lede">Τελευταία ενημέρωση: {TODAY}</p>
+      <p class="lede">Τελευταία ενημέρωση: {{{{LASTMOD}}}}</p>
   </div>
 </section>
 <section class="sec" style="padding-top:clamp(1.5rem,3vw,2.5rem)">
   <div class="wrap"><div class="prose">{prose}</div></div>
 </section>"""
         render(path, f"{title} | {C.BRAND}",
-               f"{title} — {C.BRAND}, {C.AREA}.", body,
+               f"{title} του ιστότοπου {C.BRAND}, {C.AREA}.", body,
                priority="0.3", css=css, js=js)
 
 
@@ -1143,7 +1187,7 @@ def build_404(css, js):
     src = os.path.join(ROOT, "__404__", "index.html")
     with open(src, encoding="utf-8") as f:
         doc = f.read()
-    doc = doc.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
+    doc = doc.replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">',
                       '<meta name="robots" content="noindex,follow">')
     write(doc_path, doc)
     shutil.rmtree(os.path.join(ROOT, "__404__"))
@@ -1152,9 +1196,9 @@ def build_404(css, js):
 # ---------------------------------------------------------- βοηθητικά αρχ. --
 def build_sitemap():
     urls = ""
-    for path, prio in PAGES:
+    for path, prio, day in PAGES:
         urls += (f"<url><loc>{C.SITE_URL}{path}</loc>"
-                 f"<lastmod>{TODAY}</lastmod>"
+                 f"<lastmod>{day}</lastmod>"
                  f"<changefreq>monthly</changefreq>"
                  f"<priority>{prio}</priority></url>\n")
     write("sitemap.xml",
@@ -1190,6 +1234,10 @@ def build_vercel():
         "trailingSlash": True,
         "redirects": redirects,
         "headers": [
+            # το αντίγραφο στο vercel.app δεν πρέπει να ανταγωνίζεται το κανονικό
+            {"source": "/(.*)",
+             "has": [{"type": "host", "value": "pearlspa.vercel.app"}],
+             "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]},
             {"source": "/assets/(.*)",
              "headers": [{"key": "Cache-Control",
                           "value": "public, max-age=31536000, immutable"}]},
@@ -1375,6 +1423,8 @@ def main():
     build_readme(css, js)
 
     write(".gitignore", ".DS_Store\n__pycache__/\n.vercel\n")
+    with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
+        json.dump(LASTMOD, f, ensure_ascii=False, indent=1, sort_keys=True)
 
     print(f"  {len(PAGES)} σελίδες")
     print(f"  css {css}")
