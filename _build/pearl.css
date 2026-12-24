@@ -813,3 +813,12 @@ button{font:inherit;color:inherit}
   .head,.bar,.foot,.map{display:none !important}
   body{background:#fff;color:#000}
 }
+
+/* κεφαλές μηχανήματος μέσα σε κείμενο θεραπείας */
+.prose h3{font-size:1.125rem;font-weight:600;margin:1.8em 0 .5em}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 1.6em}
+.kit figure{margin:0}
+.kit picture{display:block;aspect-ratio:1;background:var(--stone);overflow:hidden}
+.kit img{width:100%;height:100%;object-fit:cover;display:block}
+.kit figcaption{font-size:.8125rem;line-height:1.35;margin-top:.5em;opacity:.75}
+@media (max-width:520px){.kit{gap:8px}.kit figcaption{font-size:.75rem}}

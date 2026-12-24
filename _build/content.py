@@ -478,6 +478,79 @@ SERVICES = [
 """,
     ),
 
+    dict(
+        slug="medika-premium-body", section="therapeies", group="soma",
+        img="medika-premium-body", title="Medika Premium Body",
+        alt="Το πολυμηχάνημα αισθητικής Medika Premium Body",
+        short="Πολυμηχάνημα αισθητικής με RF και laser διόδου, υπερήχους με "
+              "υπέρυθρες και dermomassage — σύσφιξη, τοπικό λίπος και "
+              "κυτταρίτιδα από μία κονσόλα.",
+        lede="Τρεις τεχνολογίες σε ένα μηχάνημα: η συνεδρία περνά από τη μία "
+             "στην άλλη χωρίς αλλαγή θέσης, και ο συνδυασμός ορίζεται από το "
+             "τι χρειάζεται η κάθε περιοχή.",
+        facts=F(("Κατασκευαστής", "Medika Łukasz Chabros, Wrocław, Πολωνία"),
+                ("Τεχνολογίες", "RF + laser 650 nm, υπέρηχοι + υπέρυθρες, "
+                                "dermomassage"),
+                ("Κεφαλές", "8, σε τρεις τεχνολογίες"),
+                ("Σήμανση", "CE"),
+                ("Ανάρρωση", "Καμία"),
+                ("Ποιος την εκτελεί", "Αισθητικός")),
+        body="""
+<h2>Τι είναι</h2>
+<p>Το Medika Premium Body είναι πολυδύναμο πολυμηχάνημα αισθητικής — αυτό που
+στην Πολωνία, όπου κατασκευάζεται, λένε «kombajn kosmetologiczny». Σχεδιάζεται
+και παράγεται στο Wrocław από τη Medika Łukasz Chabros, φέρει σήμανση CE και το
+εξωτερικό του περίβλημα είναι από Corian®, υλικό με αντιβακτηριδιακή
+επιφάνεια που καθαρίζεται εύκολα ανάμεσα στα ραντεβού.</p>
+<p>Είναι σπονδυλωτό (plug &amp; play): κάθε κεφαλή συνδέεται με ένα καλώδιο και
+το μηχάνημα την αναγνωρίζει αυτόματα. Έτσι στην ίδια συνεδρία μπορούν να
+δουλέψουν διαδοχικά διαφορετικές τεχνολογίες, ανάλογα με την περιοχή.</p>
+
+<h2>Οι τρεις τεχνολογίες</h2>
+<div class="kit"><figure><picture><source type="image/webp" srcset="/assets/img/medika-rf-560.webp"><img src="/assets/img/medika-rf-560.jpg" alt="Κεφαλή RF με laser διόδου του Medika Premium Body" width="560" height="560" loading="lazy" decoding="async"></picture><figcaption>RF + laser 650 nm</figcaption></figure><figure><picture><source type="image/webp" srcset="/assets/img/medika-ultrasound-560.webp"><img src="/assets/img/medika-ultrasound-560.jpg" alt="Κεφαλή υπερήχων του Medika Premium Body" width="560" height="560" loading="lazy" decoding="async"></picture><figcaption>Υπέρηχοι + υπέρυθρες</figcaption></figure><figure><picture><source type="image/webp" srcset="/assets/img/medika-dermomassage-560.webp"><img src="/assets/img/medika-dermomassage-560.jpg" alt="Κεφαλή dermomassage του Medika Premium Body" width="560" height="560" loading="lazy" decoding="async"></picture><figcaption>Dermomassage</figcaption></figure></div>
+<h3>RF με laser διόδου 650 nm</h3>
+<p>Ραδιοσυχνότητες 1 MHz, με ισχύ από 5 έως 60 W, σε συνεχή ή παλμική
+λειτουργία. Τρεις κεφαλές — μικρή, μεσαία και μεγάλη — ώστε να καλύπτονται από
+το περίγραμμα του προσώπου μέχρι την κοιλιά και τους μηρούς. Η μεσαία και η
+μεγάλη δουλεύουν ταυτόχρονα με laser διόδου στα 650 nm. Χρησιμοποιείται για
+σύσφιξη και lifting προσώπου, σύσφιξη σώματος και εικόνα της κυτταρίτιδας.</p>
+
+<h3>Υπέρηχοι με υπέρυθρες</h3>
+<p>Υπέρηχοι 1 MHz με ρυθμιζόμενο βάθος, σε συνδυασμό με υπέρυθρη ακτινοβολία
+που ανεβάζει τη θερμοκρασία στον λιπώδη ιστό. Δύο κεφαλές, για τοπικό λίπος σε
+περιοχές όπως η κοιλιά, τα πλαϊνά και οι μηροί.</p>
+
+<h3>Dermomassage με Vacuum Control</h3>
+<p>Ενδοδερμικό μασάζ με αναρρόφηση, σε τρεις κεφαλές διαφορετικού μεγέθους. Το
+σύστημα Vacuum Control επιτρέπει στον θεραπευτή να ρυθμίζει την ένταση της
+αναρρόφησης την ώρα της θεραπείας. Χρησιμοποιείται για λεμφική παροχέτευση,
+κυτταρίτιδα και σμίλευση σώματος.</p>
+
+<h2>Σε τι το χρησιμοποιούμε</h2>
+<ul>
+<li>Χαλάρωση σε πρόσωπο, λαιμό και σώμα</li>
+<li>Τοπικό λίπος</li>
+<li>Κυτταρίτιδα και υφή του δέρματος</li>
+<li>Κατακράτηση και αίσθημα βάρους στα πόδια</li>
+</ul>
+<p>Ποιες τεχνολογίες θα συνδυαστούν και σε πόσες συνεδρίες, το ορίζουμε στο
+πρώτο ραντεβού, μετά την εκτίμηση της περιοχής.</p>
+
+<h2>Μια πλατφόρμα που επεκτείνεται</h2>
+<p>Η σειρά Premium της Medika δέχεται και άλλες κεφαλές στην ίδια κονσόλα:
+οξυδερμοαπόξεση (oxybrasion), διαμαντοαπόξεση, cavitation peeling, μη ενέσιμη
+μεσοθεραπεία και lipolaser. Ρωτήστε μας ποιες είναι διαθέσιμες στον χώρο.</p>
+
+<h2>Ο κατασκευαστής και ο αντιπρόσωπος</h2>
+<ul>
+<li><a href="https://medikapoland.pl/kombajny-kosmetyczne" rel="noopener"
+target="_blank">Medika Poland — ο κατασκευαστής</a></li>
+<li><a href="https://medicontec.com/medika-premium-body/" rel="noopener"
+target="_blank">Medicontec — ο αντιπρόσωπος στην Ελλάδα</a></li>
+</ul>
+""",
+    ),
+
     # ====================================================== ΑΠΟΤΡΙΧΩΣΗ =====
     dict(
         slug="laser-apotrixosi", section="therapeies", group="apotrixosi",

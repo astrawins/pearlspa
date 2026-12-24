@@ -133,6 +133,12 @@ ASSETS = {
     "laser":           ("diodiko-laser.jpeg",   WIDE, [720, 1440]),
     "apotrixosi":      ("laser.jpg",            WIDE, [720, 1440]),
 
+    # Medika Premium Body — φωτογραφίες προϊόντος από τον αντιπρόσωπο (Medicontec)
+    "medika-premium-body": ("medika-premium-body.jpg", WIDE, [720, 1440]),
+    "medika-rf":           ("medika-rf.jpg",           SQUARE, [560]),
+    "medika-ultrasound":   ("medika-ultrasound.jpg",   SQUARE, [560]),
+    "medika-dermomassage": ("medika-dermomassage.jpg", SQUARE, [560]),
+
     # θεραπείες — spa και ευεξία
     "spa":             ("pearl6.jpg",           WIDE, [720, 1440]),
     "diatrofi":        ("pearl3.jpg",           WIDE, [720, 1440]),
