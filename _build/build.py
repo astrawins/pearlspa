@@ -222,6 +222,7 @@ def footer():
       <span class="foot__legal">
         <a href="/cookies/">Cookies</a>
         <a href="/prosopika-dedomena/">Προσωπικά δεδομένα</a>
+        <a class="made" href="https://astramarketing.gr/" target="_blank" rel="noopener">Made by <b>astra</b></a>
       </span>
     </div>
   </div>

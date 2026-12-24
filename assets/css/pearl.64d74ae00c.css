@@ -802,6 +802,74 @@ button{font:inherit;color:inherit}
 
 /* ------------------------------------------------------------ προτιμήσεις */
 
+/* ------------------------------------------------- κίνηση και αλληλεπίδραση
+   Όλα είναι πρόσθετα: χωρίς JavaScript το περιεχόμενο φαίνεται κανονικά. */
+
+@view-transition{navigation:auto}
+
+/* πρόοδος κύλισης */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:200;
+  transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold),#85CD26);
+  box-shadow:0 0 12px rgba(133,205,38,.55)}
+
+/* εμφάνιση στην κύλιση (η κλάση μπαίνει μόνο από το JS, κάτω από την οθόνη) */
+.rv{opacity:0;transform:translateY(28px);filter:blur(6px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),
+             filter .9s var(--ease) !important}
+.rv.rv-in{opacity:1;transform:none;filter:none}
+
+/* γραμμή που «σχεδιάζεται» κάτω από τους τίτλους ενοτήτων */
+.sec__head{position:relative}
+.sec__head::after{content:"";display:block;height:1px;width:72px;margin:1.4rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform 1.2s var(--ease) .25s}
+.sec__head.fx-on::after,.no-fx .sec__head::after{transform:scaleX(1)}
+
+/* σκούρες ζώνες: λεπτό πλέγμα και φως που ακολουθεί τον δείκτη */
+.sec--dark,.phead{position:relative;overflow:hidden}
+.sec--dark > .wrap,.phead > .wrap{position:relative;z-index:1}
+.sec--dark::before,.phead::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);
+          mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%)}
+.spot{position:absolute;inset:0;pointer-events:none;opacity:0;
+  transition:opacity .6s var(--ease);
+  background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),
+             rgba(211,175,55,.17),rgba(133,205,38,.05) 45%,transparent 65%)}
+.is-lit > .spot{opacity:1}
+
+/* κουμπιά: λάμψη και ανταύγεια */
+.btn{position:relative;overflow:hidden;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease),
+             border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),
+             transform .35s var(--ease)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);pointer-events:none;opacity:0}
+.btn:hover{box-shadow:0 10px 34px -10px rgba(211,175,55,.75)}
+.btn:hover::after{opacity:1;animation:sheen .9s var(--ease)}
+@keyframes sheen{to{left:130%}}
+
+/* κάρτες με βάθος */
+.tilt{transform-style:preserve-3d;will-change:transform;
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.tilt.is-tilting{transition:transform .08s linear,box-shadow .6s var(--ease);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+
+/* παράλλαξη στις μεγάλες φωτογραφίες */
+.plx{will-change:transform}
+
+/* υπογραφή */
+.made{letter-spacing:.04em;white-space:nowrap}
+.made b{font-weight:600;color:var(--ink);
+  background:linear-gradient(90deg,var(--ink),var(--gold),var(--ink));
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+  transition:color var(--dur) var(--ease)}
+.made:hover b{color:transparent;animation:made 1.6s linear infinite}
+@keyframes made{to{background-position:-200% 0}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms !important;animation-iteration-count:1 !important;
